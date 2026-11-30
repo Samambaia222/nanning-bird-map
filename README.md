@@ -1,6 +1,6 @@
 # 南宁城市观鸟地图
 
-> 代码仓库：待填写（推送到 GitHub / Gitee 后替换为实际 URL）
+> 代码仓库：https://github.com/Samambaia222/nanning-bird-map
 
 基于 eBird 观鸟清单的城市鸟类出现概率预测。课程项目，研究区为广西南宁市，目标物种为**红耳鹎、池鹭、白鹡鸰**。
 
@@ -41,6 +41,7 @@ nanning-bird-map/
 ├── app.py                     # Streamlit 观鸟地图
 ├── requirements.txt
 ├── README.md
+├── docs/开题报告.docx          # 课程开题报告
 ├── data/
 │   ├── raw/                   # API 原始 JSON 缓存（不提交）
 │   ├── interim/               # 归一化后的 occurrence / weather（不提交）
@@ -146,7 +147,7 @@ streamlit run app.py
 ### GitHub
 
 ```bash
-git remote add origin https://github.com/<your-name>/nanning-bird-map.git
+git remote add origin https://github.com/Samambaia222/nanning-bird-map.git
 git branch -M main
 git push -u origin main
 ```
