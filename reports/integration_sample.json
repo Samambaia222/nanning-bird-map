@@ -1,0 +1,78 @@
+{
+  "event_id": "S69792273",
+  "raw_occurrences": [
+    {
+      "gbif_id": 2778510460,
+      "species": "Seicercus valentini",
+      "individual_count": NaN,
+      "event_date": "2012-06-06 00:00:00",
+      "lat": 22.785836,
+      "lon": 108.38944,
+      "locality": "L3510576"
+    },
+    {
+      "gbif_id": 2779076193,
+      "species": "Eurystomus orientalis",
+      "individual_count": NaN,
+      "event_date": "2012-06-06 00:00:00",
+      "lat": 22.785836,
+      "lon": 108.38944,
+      "locality": "L3510576"
+    },
+    {
+      "gbif_id": 2785566257,
+      "species": "Merops philippinus",
+      "individual_count": NaN,
+      "event_date": "2012-06-06 00:00:00",
+      "lat": 22.785836,
+      "lon": 108.38944,
+      "locality": "L3510576"
+    },
+    {
+      "gbif_id": 2785839492,
+      "species": "Amaurornis akool",
+      "individual_count": NaN,
+      "event_date": "2012-06-06 00:00:00",
+      "lat": 22.785836,
+      "lon": 108.38944,
+      "locality": "L3510576"
+    },
+    {
+      "gbif_id": 2789144418,
+      "species": "Merops viridis",
+      "individual_count": NaN,
+      "event_date": "2012-06-06 00:00:00",
+      "lat": 22.785836,
+      "lon": 108.38944,
+      "locality": "L3510576"
+    },
+    {
+      "gbif_id": 2789907358,
+      "species": "Timalia pileata",
+      "individual_count": NaN,
+      "event_date": "2012-06-06 00:00:00",
+      "lat": 22.785836,
+      "lon": 108.38944,
+      "locality": "L3510576"
+    }
+  ],
+  "integrated_checklist": {
+    "event_id": "S69792273",
+    "date": "2012-06-06T00:00:00",
+    "year": "2012",
+    "month": "6",
+    "hour": 8.0,
+    "lat": 22.785836,
+    "lon": 108.38944,
+    "grid_id": "22.79,108.39",
+    "n_species": "6",
+    "n_individuals": 0.0,
+    "species_list": "Amaurornis akool|Eurystomus orientalis|Merops philippinus|Merops viridis|Seicercus valentini|Timalia pileata",
+    "temp_max": 31.8,
+    "temp_min": 25.7,
+    "precip": 4.1,
+    "humidity_mean": "87",
+    "inat_records_in_grid": "61",
+    "inat_species_in_grid": "24"
+  }
+}

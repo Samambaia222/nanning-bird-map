@@ -1,0 +1,36 @@
+field,type,description,source
+event_id,string,eBird 清单 ID（GBIF eventID）,eBird/GBIF
+date,date,观鸟日期,eBird/GBIF
+time,string,观察开始时间,eBird/GBIF
+recorded_by,string,记录者标识,eBird/GBIF
+year,int,年份,派生
+month,int,月份,派生
+week,int,ISO 周次,派生
+weekday,int,星期（0=周一）,派生
+hour,int,开始观察小时,eBird/GBIF + 派生
+is_weekend,int,是否周末,派生
+lat,float,清单纬度（WGS84）,eBird/GBIF
+lon,float,清单经度（WGS84）,eBird/GBIF
+grid_id,string,0.01° 网格标识,派生
+locality,string,eBird 地点代码,eBird/GBIF
+n_records,int,清单内 occurrence 记录数,派生
+n_species,int,清单内物种数,派生
+n_individuals,int,清单内个体数合计,派生
+species_list,string,清单物种列表，以竖线分隔,派生
+y_红耳鹎,0/1,清单是否记录到红耳鹎,派生标签
+y_池鹭,0/1,清单是否记录到池鹭,派生标签
+y_白鹡鸰,0/1,清单是否记录到白鹡鸰,派生标签
+temp_max,float,日最高气温（°C）,Open-Meteo
+temp_min,float,日最低气温（°C）,Open-Meteo
+temp_range,float,日温差（°C）,派生
+precip,float,日降水量（mm）,Open-Meteo
+wind_max,float,日最大风速（km/h）,Open-Meteo
+humidity_mean,float,日平均相对湿度（%）,Open-Meteo
+is_rainy,0/1,是否降水,派生
+inat_records_in_grid,int,同网格 iNaturalist 记录数,iNaturalist
+inat_species_in_grid,int,同网格 iNaturalist 物种数,iNaturalist
+inat_support_红耳鹎,int,同网格是否有红耳鹎记录,iNaturalist
+inat_support_池鹭,int,同网格是否有池鹭记录,iNaturalist
+inat_support_白鹡鸰,int,同网格是否有白鹡鸰记录,iNaturalist
+grid_checklist_count,int,同网格 eBird 清单数,派生
+split,string,train / valid / test,派生

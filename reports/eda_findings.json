@@ -1,0 +1,44 @@
+[
+  {
+    "question": "Q1：各年样本量是否均衡？目标物种出现率是否随时间变化？",
+    "answer": "2023 年及以后的清单占 70.4%；最早年份 2011，最晚 2025，2011–2012 年仅 4 条，早期出现率波动大。",
+    "evidence": "图：figures/fig_01_year_counts.png；按年统计清单数与三个物种的出现率。",
+    "design_implication": "近年记录占绝对多数，候选数据集 B 限制为 2023 年以后，减少早期采样制度变化。"
+  },
+  {
+    "question": "Q2：观鸟活动与目标物种出现率是否有明显季节差异？",
+    "answer": "清单数量最多的月份是 10 月；三个物种的出现率随月份有明显起伏。",
+    "evidence": "图：figures/fig_02_month_pattern.png；按月统计清单数与物种出现率。",
+    "design_implication": "时间特征保留 month/week，并采用按年份切分而非随机切分，避免同季节信息泄漏。"
+  },
+  {
+    "question": "Q3：观测努力较低的清单，目标物种出现率是否被系统性低估？",
+    "answer": "低努力组（2 种）平均出现率 7.7%，高努力组（50+ 种）为 93.3%。",
+    "evidence": "图：figures/fig_03_effort_bias.png；按清单物种数分组统计三个物种出现率。",
+    "design_implication": "候选数据集 C 加入 n_species≥5、n_individuals≥5 的核心努力过滤；候选 E 则移除努力字段模拟部署。"
+  },
+  {
+    "question": "Q4：样本在空间上是否均匀覆盖南宁市？",
+    "answer": "清单集中在 128 个 0.01° 网格；最热网格占全部清单的 23.4%。",
+    "evidence": "图：figures/fig_04_spatial_coverage.png；按 0.01° 网格统计清单密度。",
+    "design_implication": "候选 F 只保留同网格至少 3 次清单的区域；后续评估采用空间分块，避免相邻点位泄漏。"
+  },
+  {
+    "question": "Q5：天气是否与目标物种出现率相关？",
+    "answer": "非降水日平均出现率 57.2%，降水日 46.0%；不同温度区间的出现率也有差异。",
+    "evidence": "图：figures/fig_05_weather_temp.png；按最高气温分组统计出现率，并比较降水/非降水日。",
+    "design_implication": "候选数据集保留温度、降水、湿度、风速和温差特征；天气缺失时用中位数填补。"
+  },
+  {
+    "question": "Q6：第二数据源 iNaturalist 能覆盖多少 eBird 清单网格？",
+    "answer": "75.6% 的清单所在网格至少有一条 iNaturalist 记录。",
+    "evidence": "图：figures/fig_06_inat_coverage.png；按 0.01° 网格匹配 iNaturalist 记录。",
+    "design_implication": "iNaturalist 更适合做覆盖核验与敏感性分析（候选 D），不作为主标签来源。"
+  },
+  {
+    "question": "Q7：三个目标物种的标签分布是否均衡？",
+    "answer": "红耳鹎 399 条（68.6%）；池鹭 196 条（33.7%）；白鹡鸰 288 条（49.5%）",
+    "evidence": "图：figures/fig_07_label_distribution.png；正例数量与出现率。",
+    "design_implication": "三个物种分别建模，使用 PR-AUC 与 Brier score，避免只看准确率。"
+  }
+]

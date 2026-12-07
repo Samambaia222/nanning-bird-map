@@ -2,6 +2,8 @@
 
 > 代码仓库：https://github.com/Samambaia222/nanning-bird-map
 
+数据集报告：[docs/数据集报告.docx](docs/数据集报告.docx) · 开题报告：[docs/开题报告.docx](docs/开题报告.docx)
+
 基于 eBird 观鸟清单的城市鸟类出现概率预测。课程项目，研究区为广西南宁市，目标物种为**红耳鹎、池鹭、白鹡鸰**。
 
 项目重点不是训练复杂模型，而是处理公民科学数据中的三个问题：
@@ -19,6 +21,9 @@
 - [x] 生成红耳鹎、池鹭、白鹡鸰三个 0/1 标签
 - [x] Logistic 回归、随机森林、LightGBM 基线训练与指标输出
 - [x] Streamlit 观鸟地图演示页
+- [x] 数据质量审计、清洗与多源整合
+- [x] 6 套候选数据集构建与比较
+- [x] 7 个 EDA 问题、图表与数据集报告
 - [ ] OpenStreetMap 生境特征（公园、水域、绿地、到邕江距离）
 - [ ] 空间分块交叉验证与概率校准
 - [ ] 面向任意“日期 + 公园”的在线预测接口
@@ -41,21 +46,32 @@ nanning-bird-map/
 ├── app.py                     # Streamlit 观鸟地图
 ├── requirements.txt
 ├── README.md
-├── docs/开题报告.docx          # 课程开题报告
+├── docs/
+│   ├── 开题报告.docx           # 指南一报告
+│   ├── 数据集报告.docx         # 指南二报告
+│   └── 数据集说明.md           # 最终数据集字段与读取方式
+├── reports/
+│   ├── figures/                # EDA 图表
+│   ├── candidate_summary.csv   # 候选数据集比较
+│   └── field_dictionary.csv    # 字段说明
 ├── data/
 │   ├── raw/                   # API 原始 JSON 缓存（不提交）
 │   ├── interim/               # 归一化后的 occurrence / weather（不提交）
-│   └── processed/             # checklists.csv（不提交）
+│   └── processed/             # 数据集（不提交，按脚本生成）
 ├── models/                    # 模型与 metrics.json（不提交）
 └── src/
     ├── config.py              # 常量与路径
     ├── http.py                # 带重试的 requests session
     ├── collect_ebird_gbif.py  # eBird via GBIF 采集
     ├── collect_inaturalist.py # iNaturalist 采集
-    ├── collect_weather.py     # Open-Meteo 天气采集
-    ├── build_dataset.py       # 清单重构 + 标签 + 天气合并
-    ├── train.py               # 基线模型与评估
-    └── pipeline.py            # 一键跑小样本
+    ├── collect_weather.py     # 清单点位天气采集
+    ├── collect_weather_city.py# 南宁城市日天气采集
+    ├── build_dataset.py       # 指南一：清单重构 + 标签
+    ├── build_analysis_dataset.py # 指南二：审计、清洗、整合
+    ├── make_candidates.py     # 6 套候选数据集与最终数据集
+    ├── eda.py                 # 7 个 EDA 问题与图表
+    ├── make_dataset_report.py # 生成数据集报告 DOCX
+    └── train.py               # 基线模型与评估
 ```
 
 ## 环境安装
@@ -103,6 +119,55 @@ streamlit run app.py
 
 正式跑全量时，把 `--max-pages` 和 `--limit` 设为 `0`。GBIF 与 Open-Meteo 都是公开接口，但仍建议保留 `data/raw/` 缓存，避免重复请求。
 
+## 指南二：数据集构建与 EDA
+
+在指南一代码基础上，按下面顺序生成质量审计、整合数据、候选数据集、EDA 图表和数据集报告：
+
+```bash
+# 1. 全量采集
+python -m src.collect_ebird_gbif --max-pages 0
+python -m src.collect_inaturalist --max-pages 0
+python -m src.collect_weather_city
+
+# 2. 质量审计 + 清单重构 + 天气/iNaturalist 整合
+python -m src.build_analysis_dataset
+
+# 3. 生成并比较 6 套候选数据集，选定最终数据集
+python -m src.make_candidates --final A_all
+
+# 4. 生成 7 个 EDA 问题与图表
+python -m src.eda
+
+# 5. 生成数据集报告 DOCX
+python -m src.make_dataset_report
+```
+
+主要输出：
+
+| 路径 | 内容 |
+|---|---|
+| `data/processed/analysis_base.csv` | 清洗、整合后的清单级基础数据 |
+| `data/processed/datasets/candidate_*.csv` | 6 套候选数据集 |
+| `data/processed/datasets/final_dataset.csv` | 最终建模数据集 |
+| `data/processed/datasets/split_assignments.csv` | train / valid / test 划分记录 |
+| `reports/audit_metrics.json` | 数据质量审计指标 |
+| `reports/candidate_summary.csv` | 候选方案比较表 |
+| `reports/field_dictionary.csv` | 字段说明 |
+| `reports/figures/` | EDA 图表 |
+| `reports/数据集报告.docx` | 指南二数据集报告 |
+| `docs/数据集说明.md` | 最终数据集说明与读取方式 |
+
+读取最终数据集：
+
+```python
+import pandas as pd
+
+df = pd.read_csv("data/processed/datasets/final_dataset.csv")
+split = pd.read_csv("data/processed/datasets/split_assignments.csv")
+print(df.shape)
+print(split["split"].value_counts())
+```
+
 ## 输出文件
 
 | 文件 | 内容 |
@@ -110,7 +175,10 @@ streamlit run app.py
 | `data/interim/ebird_occurrences.csv` | 归一化后的 eBird occurrence 记录 |
 | `data/interim/inaturalist_observations.csv` | iNaturalist 研究级鸟类记录 |
 | `data/interim/weather_daily.csv` | 清单日期/坐标对应的日天气 |
-| `data/processed/checklists.csv` | 一行一次观鸟清单，含三个目标物种的 0/1 标签 |
+| `data/interim/weather_city_daily.csv` | 南宁城市单点日天气序列 |
+| `data/processed/checklists.csv` | 指南一：一行一次观鸟清单，含三个目标物种的 0/1 标签 |
+| `data/processed/analysis_base.csv` | 指南二：清洗、整合后的清单级基础数据 |
+| `data/processed/datasets/final_dataset.csv` | 指南二：最终建模数据集 |
 | `models/metrics.json` | 各物种、各特征集、各模型的 AUC / PR-AUC / Brier |
 | `models/*.joblib` | 训练好的模型文件 |
 
@@ -142,32 +210,19 @@ streamlit run app.py
 
 ## Git 与远程仓库
 
-本项目已在本地初始化为 Git 仓库并完成首次提交。由于 GitHub/Gitee 需要你的账号授权，请在本地创建远程仓库后执行：
+仓库地址：`https://github.com/Samambaia222/nanning-bird-map`
 
-### GitHub
-
-```bash
-git remote add origin https://github.com/Samambaia222/nanning-bird-map.git
-git branch -M main
-git push -u origin main
-```
-
-### Gitee
+后续更新代码或报告时，在本地仓库中执行：
 
 ```bash
-git remote add origin https://gitee.com/<your-name>/nanning-bird-map.git
-git branch -M main
-git push -u origin main
+git add .
+git commit -m "Update dataset pipeline and report"
+git push
 ```
 
-如果远程仓库已经存在：
+如果使用 GitHub Desktop，左侧会显示改动文件，填写 Summary 后点击 `Commit to main`，再点击 `Push origin`。
 
-```bash
-git remote set-url origin <你的仓库地址>
-git push -u origin main
-```
-
-推送完成后，把仓库地址替换到开题报告的“代码仓库”一栏，并同步更新本 README 中的仓库链接。
+指南一的报告在 `docs/开题报告.docx`，指南二的数据集报告在 `docs/数据集报告.docx`；两份报告都已写入仓库链接。
 
 ## 数据合规
 
