@@ -57,7 +57,7 @@ nanning-bird-map/
 ├── data/
 │   ├── raw/                   # API 原始 JSON 缓存（不提交）
 │   ├── interim/               # 归一化后的 occurrence / weather（不提交）
-│   └── processed/             # 数据集（不提交，按脚本生成）
+│   └── processed/             # 最终数据集与划分已提交；候选数据集按脚本生成
 ├── models/                    # 模型与 metrics.json（不提交）
 └── src/
     ├── config.py              # 常量与路径
