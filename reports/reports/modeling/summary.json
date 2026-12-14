@@ -1,0 +1,206 @@
+{
+  "data": {
+    "rows": 582,
+    "columns": 35,
+    "grids": 128,
+    "date_min": "2011-12-01",
+    "date_max": "2025-12-29",
+    "split_counts": {
+      "test": 248,
+      "train": 220,
+      "valid": 114
+    },
+    "positive_rates": {
+      "红耳鹎": 0.6855670103092784,
+      "池鹭": 0.33676975945017185,
+      "白鹡鸰": 0.4948453608247423
+    }
+  },
+  "selected_configs": {
+    "红耳鹎": {
+      "method": "random_forest",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt"
+      },
+      "metrics": {
+        "roc_auc": 0.6616883116883118,
+        "pr_auc": 0.7487432254635825,
+        "brier": 0.22121975422499415,
+        "f1": 0.7840909090909091,
+        "precision": 0.6509433962264151,
+        "recall": 0.9857142857142858,
+        "accuracy": 0.6666666666666666,
+        "threshold": 0.5
+      },
+      "reason": "验证集 PR-AUC 提升至少 0.005，且 Brier 未明显变差，因此采用调参后参数。",
+      "keep_best": true
+    },
+    "池鹭": {
+      "method": "logistic",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced"
+      },
+      "metrics": {
+        "roc_auc": 0.5458916083916083,
+        "pr_auc": 0.27764720119171316,
+        "brier": 0.2382642048748009,
+        "f1": 0.4117647058823529,
+        "precision": 0.3333333333333333,
+        "recall": 0.5384615384615384,
+        "accuracy": 0.6491228070175439,
+        "threshold": 0.5
+      },
+      "reason": "调参后 PR-AUC 提升不足 0.005，或 Brier 变差超过 0.05，因此保留初始参数。",
+      "keep_best": false
+    },
+    "白鹡鸰": {
+      "method": "extra_trees",
+      "params": {
+        "n_estimators": 200,
+        "max_depth": 5,
+        "min_samples_leaf": 4,
+        "max_features": "sqrt"
+      },
+      "metrics": {
+        "roc_auc": 0.7299721620785649,
+        "pr_auc": 0.7204449265137747,
+        "brier": 0.21934691637064607,
+        "f1": 0.6476190476190476,
+        "precision": 0.6538461538461539,
+        "recall": 0.6415094339622641,
+        "accuracy": 0.6754385964912281,
+        "threshold": 0.5
+      },
+      "reason": "验证集 PR-AUC 提升至少 0.005，且 Brier 未明显变差，因此采用调参后参数。",
+      "keep_best": true
+    }
+  },
+  "best_validation": {
+    "红耳鹎": [
+      {
+        "method": "random_forest",
+        "pr_auc": 0.7324159913295862,
+        "roc_auc": 0.6449675324675325,
+        "brier": 0.2187350621920527
+      }
+    ],
+    "池鹭": [
+      {
+        "method": "random_forest",
+        "pr_auc": 0.29435278928786024,
+        "roc_auc": 0.5292832167832168,
+        "brier": 0.21146101649993018
+      }
+    ],
+    "白鹡鸰": [
+      {
+        "method": "random_forest",
+        "pr_auc": 0.6972060464201253,
+        "roc_auc": 0.6727497680173213,
+        "brier": 0.227975518043592
+      }
+    ]
+  },
+  "final_test": [
+    {
+      "species": "红耳鹎",
+      "use_case": "地图模型",
+      "model_path": "models/guide3/红耳鹎_map.joblib",
+      "n_features": 13,
+      "n_test": 248,
+      "positive_test": 175,
+      "roc_auc": 0.6421526418786694,
+      "pr_auc": 0.7823621809159942,
+      "brier": 0.19428332783708208,
+      "f1": 0.8320802005012531,
+      "precision": 0.7410714285714286,
+      "recall": 0.9485714285714286,
+      "accuracy": 0.7298387096774194,
+      "threshold": 0.51
+    },
+    {
+      "species": "红耳鹎",
+      "use_case": "调查条件模型",
+      "model_path": "models/guide3/红耳鹎_survey.joblib",
+      "n_features": 16,
+      "n_test": 248,
+      "positive_test": 175,
+      "roc_auc": 0.8364774951076323,
+      "pr_auc": 0.9219468561130775,
+      "brier": 0.14703145161290326,
+      "f1": 0.8602150537634409,
+      "precision": 0.8121827411167513,
+      "recall": 0.9142857142857143,
+      "accuracy": 0.7903225806451613,
+      "threshold": 0.5
+    },
+    {
+      "species": "池鹭",
+      "use_case": "地图模型",
+      "model_path": "models/guide3/池鹭_map.joblib",
+      "n_features": 13,
+      "n_test": 248,
+      "positive_test": 90,
+      "roc_auc": 0.5591068917018285,
+      "pr_auc": 0.4583604771721703,
+      "brier": 0.2355368631533012,
+      "f1": 0.5071428571428571,
+      "precision": 0.3736842105263158,
+      "recall": 0.7888888888888889,
+      "accuracy": 0.4435483870967742,
+      "threshold": 0.38
+    },
+    {
+      "species": "池鹭",
+      "use_case": "调查条件模型",
+      "model_path": "models/guide3/池鹭_survey.joblib",
+      "n_features": 16,
+      "n_test": 248,
+      "positive_test": 90,
+      "roc_auc": 0.7875527426160338,
+      "pr_auc": 0.6978811413958045,
+      "brier": 0.20041170443963824,
+      "f1": 0.6341463414634146,
+      "precision": 0.5652173913043478,
+      "recall": 0.7222222222222222,
+      "accuracy": 0.6975806451612904,
+      "threshold": 0.5
+    },
+    {
+      "species": "白鹡鸰",
+      "use_case": "地图模型",
+      "model_path": "models/guide3/白鹡鸰_map.joblib",
+      "n_features": 13,
+      "n_test": 248,
+      "positive_test": 123,
+      "roc_auc": 0.5906016260162602,
+      "pr_auc": 0.5600887829760087,
+      "brier": 0.24865224153792403,
+      "f1": 0.6397306397306397,
+      "precision": 0.5459770114942529,
+      "recall": 0.7723577235772358,
+      "accuracy": 0.5685483870967742,
+      "threshold": 0.46
+    },
+    {
+      "species": "白鹡鸰",
+      "use_case": "调查条件模型",
+      "model_path": "models/guide3/白鹡鸰_survey.joblib",
+      "n_features": 16,
+      "n_test": 248,
+      "positive_test": 123,
+      "roc_auc": 0.7902764227642276,
+      "pr_auc": 0.7676715157340102,
+      "brier": 0.19553927781649091,
+      "f1": 0.7164179104477612,
+      "precision": 0.6620689655172414,
+      "recall": 0.7804878048780488,
+      "accuracy": 0.6935483870967742,
+      "threshold": 0.5
+    }
+  ]
+}
