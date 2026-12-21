@@ -13,8 +13,23 @@ data/interim/*
 !data/interim/.gitkeep
 data/processed/*
 !data/processed/.gitkeep
+!data/processed/datasets/
+data/processed/datasets/*.csv
+!data/processed/datasets/final_dataset.csv
+!data/processed/datasets/split_assignments.csv
 models/*
 !models/.gitkeep
+!models/guide3/
+models/guide3/*
+!models/guide3/*.joblib
+!models/guide3/*.json
+
+# 桌面应用的安装程序体积较大，随提交压缩包分发，不入库
+04-软件交付/dist/*.exe
+!04-软件交付/dist/.gitkeep
+04-软件交付/build/app.res
+04-软件交付/build/BirdMap.exe
+04-软件交付/代码/app/error.log
 
 # OS / editor
 .DS_Store
