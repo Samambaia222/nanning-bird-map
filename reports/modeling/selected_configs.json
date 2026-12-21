@@ -1,0 +1,63 @@
+{
+  "红耳鹎": {
+    "method": "random_forest",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": null,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt"
+    },
+    "metrics": {
+      "roc_auc": 0.6616883116883118,
+      "pr_auc": 0.7487432254635825,
+      "brier": 0.22121975422499415,
+      "f1": 0.7840909090909091,
+      "precision": 0.6509433962264151,
+      "recall": 0.9857142857142858,
+      "accuracy": 0.6666666666666666,
+      "threshold": 0.5
+    },
+    "reason": "验证集 PR-AUC 提升至少 0.005，且 Brier 未明显变差，因此采用调参后参数。",
+    "keep_best": true
+  },
+  "池鹭": {
+    "method": "logistic",
+    "params": {
+      "C": 1.0,
+      "class_weight": "balanced"
+    },
+    "metrics": {
+      "roc_auc": 0.5458916083916083,
+      "pr_auc": 0.27764720119171316,
+      "brier": 0.2382642048748009,
+      "f1": 0.4117647058823529,
+      "precision": 0.3333333333333333,
+      "recall": 0.5384615384615384,
+      "accuracy": 0.6491228070175439,
+      "threshold": 0.5
+    },
+    "reason": "调参后 PR-AUC 提升不足 0.005，或 Brier 变差超过 0.05，因此保留初始参数。",
+    "keep_best": false
+  },
+  "白鹡鸰": {
+    "method": "extra_trees",
+    "params": {
+      "n_estimators": 200,
+      "max_depth": 5,
+      "min_samples_leaf": 4,
+      "max_features": "sqrt"
+    },
+    "metrics": {
+      "roc_auc": 0.7299721620785649,
+      "pr_auc": 0.7204449265137747,
+      "brier": 0.21934691637064607,
+      "f1": 0.6476190476190476,
+      "precision": 0.6538461538461539,
+      "recall": 0.6415094339622641,
+      "accuracy": 0.6754385964912281,
+      "threshold": 0.5
+    },
+    "reason": "验证集 PR-AUC 提升至少 0.005，且 Brier 未明显变差，因此采用调参后参数。",
+    "keep_best": true
+  }
+}
